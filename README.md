@@ -5,7 +5,8 @@ Typed "akuo" when you meant "שלום"? Select it, press **Ctrl+Shift+E**, and t
 ## Install
 1. Download ReverseLang.zip from the Releases page or from https://cv.work-it.uk, and extract the folder somewhere permanent (not Downloads).
 2. Double-click `ReverseLang.exe`. No AutoHotkey install needed.
-3. `ReverseLang.exe` is the official AutoHotkey v2 executable, renamed. It loads `ReverseLang.ahk` from the same folder automatically, so keep all the files together.
+3. On first run ReverseLang adds itself to Windows startup. You can turn that off in Settings or from the tray menu ("Start with Windows").
+4. `ReverseLang.exe` is the official AutoHotkey v2 executable, renamed. It loads `ReverseLang.ahk` from the same folder automatically, so keep all the files together.
 
 ## Usage
 - **With a selection**: select text and press the shortcut.

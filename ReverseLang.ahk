@@ -33,6 +33,14 @@ global Layouts     := LoadLayouts()
 if !FileExist(INI)
     SaveSettings()
 
+; הפעלה עם Windows מסומנת כברירת מחדל: בהרצה הראשונה יוצרים קיצור בתיקיית Startup.
+; אם המשתמש כיבה את זה אחר כך, לא מדליקים שוב.
+if (IniRead(INI, "General", "StartupInitialized", "0") != "1") {
+    if !FileExist(A_Startup "\ReverseLang.lnk")
+        CreateStartupShortcut()
+    IniWrite "1", INI, "General", "StartupInitialized"
+}
+
 ; ---------- מילונים (למצב אוטומטי) ----------
 global EnDict := LoadDict(A_ScriptDir "\en.txt")
 global HeDict := LoadDict(A_ScriptDir "\he.txt")
@@ -472,11 +480,15 @@ ToggleStartup(item, *) {
         FileDelete lnk
         A_TrayMenu.Uncheck(item)
     } else {
-        target := A_IsCompiled ? A_ScriptFullPath : A_AhkPath
-        args := A_IsCompiled ? "" : '"' A_ScriptFullPath '"'
-        FileCreateShortcut target, lnk, A_ScriptDir, args
+        CreateStartupShortcut()
         A_TrayMenu.Check(item)
     }
+}
+
+CreateStartupShortcut() {
+    target := A_IsCompiled ? A_ScriptFullPath : A_AhkPath
+    args := A_IsCompiled ? "" : '"' A_ScriptFullPath '"'
+    try FileCreateShortcut target, A_Startup "\ReverseLang.lnk", A_ScriptDir, args
 }
 
 OpenExceptions(*) {
